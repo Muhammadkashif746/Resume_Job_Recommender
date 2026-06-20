@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ResumeAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <span>Resume<span class="ai">AI</span></span>
+    </div>
+
+    <div class="nav-links" id="navLinks">
+        <a href="/">Home</a>
+        <a href="/search">Search Jobs</a>
+        <a href="/upload">Upload Resume</a>
+    </div>
+
+    <a href="/upload" class="btn btn-get-started">Get Started</a>
+
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>ResumeAI Dashboard</h1>
+    <p class="subtitle">Overview of Students and Jobs Stored in MongoDB</p>
+
+    <div class="cards">
+        <div class="card">
+            <h2>{{ total_students }}</h2>
+            <p>Total Students</p>
+        </div>
+        <div class="card">
+            <h2>{{ total_jobs }}</h2>
+            <p>Total Jobs</p>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a href="/" class="btn">Home</a>
+        <a href="/search" class="btn">Search Jobs</a>
+        <a href="/student" class="btn">Recommendations</a>
+    </div>
+</div>
+
+<script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        hamburger.classList.toggle('active');
+    });
+</script>
+</body>
+</html>
